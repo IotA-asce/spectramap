@@ -554,7 +554,8 @@ def cmd_analyze(args: argparse.Namespace) -> int:
             center = parse_frequency(args.frequency)
         elif spans:
             center = (spans[0][0] + spans[0][1]) / 2
-            print(dim("  no --frequency given; using the centre of the measured span"))
+            if not args.json:
+                print(dim("  no --frequency given; using the centre of the measured span"))
         else:
             return fail("this survey contains no spectra")
 

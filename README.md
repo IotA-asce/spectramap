@@ -80,6 +80,11 @@ spectramap analyze surveys/backyard-test.smap --frequency 433.92MHz
 spectramap serve  surveys/backyard-test.smap
 ```
 
+Use `spectramap analyze surveys/backyard-test.smap --json --no-write` to read
+a single JSON result on stdout without writing products. If you omit
+`--frequency`, the band defaults to the centre of the first measured span.
+The JSON result reports the selected band under `band`.
+
 `analyze` prints a summary, writes a heatmap, and reports the probable
 strongest-signal region — with the caveats that belong to it:
 

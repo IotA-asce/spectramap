@@ -176,6 +176,23 @@ def test_analyze_json_and_products(capsys, recorded_survey, tmp_path):
         assert path
 
 
+def test_analyze_json_defaults_to_the_first_measured_span(capsys, recorded_survey):
+    code, out, err = run(capsys, "analyze", str(recorded_survey), "--no-write", "--json")
+    assert code == 0, err
+    assert err == ""
+    payload = json.loads(out)
+    lower, upper = payload["survey"]["frequency_spans_hz"][0]
+    assert payload["band"]["center_hz"] == pytest.approx((lower + upper) / 2)
+    assert payload["band"]["width_hz"] == pytest.approx(20_000)
+    assert payload["outputs"] == {}
+
+
+def test_analyze_text_announces_the_default_frequency(capsys, recorded_survey):
+    code, out, err = run(capsys, "analyze", str(recorded_survey), "--no-write")
+    assert code == 0, err
+    assert "no --frequency given; using the centre of the measured span" in out
+
+
 def test_analyze_alias_spelling_works(capsys, recorded_survey):
     code, _, _ = run(
         capsys, "analyse", str(recorded_survey), "-f", "433.92MHz", "--no-write"
