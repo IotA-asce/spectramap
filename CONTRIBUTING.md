@@ -10,7 +10,7 @@ git clone <repo> && cd spectramap
 python -m venv .venv && source .venv/bin/activate
 pip install -e '.[dev]'
 
-pytest          # 231 tests, no radio hardware needed
+pytest          # 233 tests, no radio hardware needed
 ruff check .
 python examples/simulated_survey.py
 ```
